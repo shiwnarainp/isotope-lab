@@ -6,7 +6,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>Isotope Lab</title>
+<title>Isotope Lesson</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,7 +212,7 @@ body.still *{animation:none!important;transition:none!important}
 </style>
 
 <header class="top"><div class="wrap">
-  <div class="stack" style="gap:6px"><p class="eyebrow">Regents Chemistry · Isotopes</p><h1>Isotope Lab</h1>
+  <div class="stack" style="gap:6px"><p class="eyebrow">Regents Chemistry · Isotopes</p><h1>Isotope Lesson</h1>
     <p class="sub">Discovering isotopes and calculating average atomic mass, from carbon-12 to the 35.45 on the periodic table.</p></div>
   <div class="tools">
     <label class="small muted" for="modeSel">Class length</label><select id="modeSel"><option value="30">30 min (streamlined)</option><option value="40">40 min</option><option value="45">45 min (+ extension)</option></select>
@@ -489,7 +489,7 @@ function finReport(){const f=S.fin,res=f.res,c=res.filter(Boolean).length;const 
  <div class="qchips">${res.map((r,i)=>`<button class="${r?'ok':'no'}" data-goto="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('')}</div>
  <label class="fld" style="max-width:320px" for="finName">Your name (optional)<input id="finName" value="${esc(f.name||'')}" autocomplete="off"></label>
  <div class="row"><button class="btn ghost" id="finCopy">Copy results</button>${window.self===window.top?'<button class="btn ghost" id="finPrint">Print results</button>':''}<span class="small" id="finMsg" aria-live="polite"></span></div><textarea id="finText" readonly aria-label="Results summary"></textarea>`}
-function summary(){const f=S.fin,res=f.res||[],c=res.filter(Boolean).length;return `Isotope Lab: student results\nName: ${f.name||'(not entered)'}\nClass mode: ${S.mode} minutes\n\nModules\n${MODS.filter(m=>m[0]!=='fin'&&(m[0]!=='ext'||S.mode===45)).map(([k,t])=>`${t}: ${DONE[k]()?'complete':'not yet'}`).join('\n')}\n\nScore: ${c}/10 (${c*10}%)\n${Object.keys(SK).map(k=>{const idx=FQ.map((q,i)=>q.s===k?i:-1).filter(i=>i>=0);return `• ${SK[k]}: ${idx.filter(i=>res[i]).length}/${idx.length}`}).join('\n')}\nMissed: ${res.map((r,i)=>r?null:i+1).filter(Boolean).join(', ')||'none'}`}
+function summary(){const f=S.fin,res=f.res||[],c=res.filter(Boolean).length;return `Isotope Lesson: student results\nName: ${f.name||'(not entered)'}\nClass mode: ${S.mode} minutes\n\nModules\n${MODS.filter(m=>m[0]!=='fin'&&(m[0]!=='ext'||S.mode===45)).map(([k,t])=>`${t}: ${DONE[k]()?'complete':'not yet'}`).join('\n')}\n\nScore: ${c}/10 (${c*10}%)\n${Object.keys(SK).map(k=>{const idx=FQ.map((q,i)=>q.s===k?i:-1).filter(i=>i>=0);return `• ${SK[k]}: ${idx.filter(i=>res[i]).length}/${idx.length}`}).join('\n')}\nMissed: ${res.map((r,i)=>r?null:i+1).filter(Boolean).join(', ')||'none'}`}
 function wire_fin(){const f=S.fin;$('#finList').addEventListener('input',e=>{const t=e.target;if(t.dataset.fq==null)return;f.ans[+t.dataset.fq]=t.type==='radio'?+t.value:t.value;save()});
  $('#finList').addEventListener('change',e=>{const t=e.target;if(t.dataset.fq!=null&&t.type==='radio'){f.ans[+t.dataset.fq]=+t.value;save()}});
  $('#finSub').onclick=()=>{const fb=$('#finFb'),blank=FQ.findIndex((q,i)=>!(f.res&&f.retry&&f.res[i])&&(f.ans[i]==null||f.ans[i]===''));

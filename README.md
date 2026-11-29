@@ -1,4 +1,4 @@
-# Isotope Lab: Discovering Isotopes and Calculating Average Atomic Mass
+# Isotope Lesson: Discovering Isotopes and Calculating Average Atomic Mass
 
 An interactive 30–45 minute lab for 10th-grade New York State Regents Chemistry (NYSSLS HS-PS1-1). Students build isotopes, explore percent abundance, and calculate weighted average atomic mass.
 
